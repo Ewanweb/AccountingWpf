@@ -1,0 +1,1493 @@
+﻿<Window x:Class="AccountingWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="حسابینو | پنل مالی"
+        Width="1400"
+        Height="860"
+        MinWidth="1080"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        Background="#0F1D18"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <LinearGradientBrush x:Key="AppBgBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F3FBF7" Offset="0" />
+            <GradientStop Color="#E9F5EE" Offset="0.6" />
+            <GradientStop Color="#F9FCFA" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2D8CFF" />
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#6D4DFF" />
+        <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#2D8CFF" Offset="0" />
+            <GradientStop Color="#6D4DFF" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="TextBrush" Color="#14213E" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#63708A" />
+        <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="CardAltBrush" Color="#F5F8FF" />
+        <SolidColorBrush x:Key="LineBrush" Color="#D7E1F3" />
+        <SolidColorBrush x:Key="InputBrush" Color="#F8FAFF" />
+        <SolidColorBrush x:Key="InputBorderBrush" Color="#C9D8F2" />
+        <SolidColorBrush x:Key="InputFocusBrush" Color="#4D86FF" />
+        <SolidColorBrush x:Key="RowHoverBrush" Color="#EEF4FF" />
+        <SolidColorBrush x:Key="RowSelectedBrush" Color="#E4EEFF" />
+
+        <SolidColorBrush x:Key="SuccessBrush" Color="#17B26A" />
+        <SolidColorBrush x:Key="WarningBrush" Color="#F79009" />
+        <SolidColorBrush x:Key="ErrorBrush" Color="#E5484D" />
+
+        <SolidColorBrush x:Key="KpiIncomeBrush" Color="#EAFBF2" />
+        <SolidColorBrush x:Key="KpiExpenseBrush" Color="#FFF4EA" />
+        <SolidColorBrush x:Key="KpiBalanceBrush" Color="#ECF3FF" />
+        <SolidColorBrush x:Key="KpiCountBrush" Color="#F5F7FC" />
+
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="30" ShadowDepth="4" Color="#180F2A46" Opacity="0.42" />
+        <DropShadowEffect x:Key="LiftedCardShadow" BlurRadius="36" ShadowDepth="8" Color="#220F2A46" Opacity="0.5" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
+            <Setter Property="Effect" Value="{StaticResource CardShadow}" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TranslateTransform Y="0" />
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Effect" Value="{StaticResource LiftedCardShadow}" />
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                 To="-3"
+                                                 Duration="0:0:0.16" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                 To="0"
+                                                 Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="DemiBold" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource InputBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InputFocusBrush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource CardBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.65" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernPasswordStyle" TargetType="PasswordBox">
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource InputBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InputFocusBrush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource CardBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernComboStyle" TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource InputBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="Bd"
+                                    CornerRadius="12"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" />
+                            <Grid Margin="10,0,10,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="26" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter VerticalAlignment="Center"
+                                                  HorizontalAlignment="Stretch"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+                                <Path Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      HorizontalAlignment="Center"
+                                      Fill="{StaticResource MutedTextBrush}"
+                                      Data="M 0 0 L 4 4 L 8 0 Z" />
+                            </Grid>
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Margin="0,6,0,0"
+                                        CornerRadius="10"
+                                        BorderBrush="{StaticResource InputBorderBrush}"
+                                        BorderThickness="1"
+                                        Background="{StaticResource CardBrush}">
+                                    <ScrollViewer>
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource InputFocusBrush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource CardBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.65" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernDatePickerStyle" TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource InputBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource PrimaryGradientBrush}" />
+            <Setter Property="BorderBrush" Value="#00000000" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <TranslateTransform Y="0" />
+                            </Border.RenderTransform>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.96" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Bd"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                             To="-2"
+                                                             Duration="0:0:0.14" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Bd"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                             To="0"
+                                                             Duration="0:0:0.18" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource ErrorBrush}" />
+        </Style>
+
+        <Style x:Key="GhostButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="{StaticResource CardAltBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style x:Key="TabStyle" TargetType="TabItem">
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{StaticResource CardAltBrush}"
+                                BorderBrush="{StaticResource LineBrush}"
+                                BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Header" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource PrimaryGradientBrush}" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#00000000" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.9" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernDataGridStyle" TargetType="DataGrid">
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
+            <Setter Property="RowBackground" Value="{StaticResource CardBrush}" />
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource CardAltBrush}" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="VerticalGridLinesBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="EnableRowVirtualization" Value="True" />
+            <Setter Property="EnableColumnVirtualization" Value="True" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+            <Setter Property="RowHeaderWidth" Value="0" />
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="{StaticResource CardAltBrush}" />
+                        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                        <Setter Property="Padding" Value="10,8" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RowStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource RowHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{StaticResource RowSelectedBrush}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource AppBgBrush}">
+        <Grid x:Name="LoginPanel" Margin="20">
+            <Border Width="520"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    CornerRadius="26"
+                    Padding="28"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1"
+                    Effect="{StaticResource CardShadow}">
+                <StackPanel>
+                    <Border Width="110" CornerRadius="999" Padding="10,4" Background="{StaticResource CardAltBrush}" HorizontalAlignment="Left">
+                        <TextBlock Text="Modern WPF" FontWeight="Bold" HorizontalAlignment="Center" />
+                    </Border>
+
+                    <TextBlock Text="حسابینو" FontSize="44" FontWeight="Bold" Margin="0,10,0,2" />
+                    <TextBlock Text="نسخه مدرن مدیریت مالی، کارمند و دسترسی" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,18" />
+
+                    <TextBlock Text="نام کاربری" Style="{StaticResource LabelStyle}" />
+                    <TextBox x:Name="UsernameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                    <TextBlock Text="رمز عبور" Style="{StaticResource LabelStyle}" />
+                    <PasswordBox x:Name="PasswordBox" Style="{StaticResource ModernPasswordStyle}" />
+
+                    <Button Content="ورود به پنل"
+                            Click="Login_Click"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,6,0,8" />
+
+                    <TextBlock x:Name="LoginErrorTextBlock" Foreground="#C23C3C" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+                    <Border CornerRadius="12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="{StaticResource CardAltBrush}" Padding="10">
+                        <TextBlock Text="کاربر پیش‌فرض: admin / 123456" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="DashboardPanel" Visibility="Collapsed" Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="Auto" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="SidebarBorder"
+                    Grid.Column="0"
+                    Width="260"
+                    CornerRadius="24"
+                    Padding="18"
+                    Background="#124C3A"
+                    Effect="{StaticResource CardShadow}">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top">
+                        <DockPanel LastChildFill="False">
+                            <Button x:Name="SidebarCollapseButton"
+                                    Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    Margin="0,0,0,8"
+                                    Content="☰"
+                                    FontSize="16"
+                                    Click="ToggleSidebar_Click"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Foreground="White"
+                                    Background="#26FFFFFF"
+                                    BorderBrush="#3AFFFFFF" />
+                        </DockPanel>
+                        <TextBlock x:Name="SidebarTitleTextBlock" Text="حسابینو" FontSize="34" FontWeight="Bold" Foreground="White" />
+                        <TextBlock x:Name="SidebarSubtitleTextBlock" Text="Accounting Suite" Foreground="#D4EFE3" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,20,0,0" DockPanel.Dock="Bottom">
+                        <Border x:Name="SidebarUserCardBorder" CornerRadius="14" Padding="12" Background="#28FFFFFF" BorderBrush="#3BFFFFFF" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock x:Name="SidebarUserCaptionTextBlock" Text="کاربر فعال" Foreground="#D5EEE2" FontSize="12" />
+                                <TextBlock x:Name="SidebarUserTextBlock" Foreground="White" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,2" />
+                                <TextBlock x:Name="SidebarRoleTextBlock" Foreground="#E2F5EC" Margin="0,0,0,10" />
+                                <Button Content="خروج" Click="Logout_Click" Style="{StaticResource DangerButtonStyle}" Height="34" />
+                                <Button x:Name="ThemeToggleButton"
+                                        Content="حالت تیره"
+                                        Click="ThemeToggle_Click"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Height="34"
+                                        Background="#2A6A53"
+                                        BorderBrush="#225742" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="16">
+                <TabControl x:Name="MainTabControl" Background="Transparent" BorderThickness="0" SelectionChanged="MainTabControl_SelectionChanged">
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem" BasedOn="{StaticResource TabStyle}" />
+                    </TabControl.Resources>
+
+                    <TabItem x:Name="DashboardTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" Margin="0,0,6,0" />
+                                <TextBlock Text="داشبورد" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Grid>
+                            <Grid x:Name="DashboardRootGrid">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Style="{StaticResource CardBorderStyle}" Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock x:Name="WelcomeTextBlock" FontSize="28" FontWeight="Bold" />
+                                            <TextBlock Text="نمای کلی وضعیت مالی در لحظه" Foreground="{StaticResource MutedTextBrush}" />
+                                        </StackPanel>
+                                        <Border Grid.Column="1"
+                                                CornerRadius="12"
+                                                Padding="12,8"
+                                                Background="{StaticResource CardAltBrush}"
+                                                BorderBrush="{StaticResource LineBrush}"
+                                                BorderThickness="1">
+                                            <TextBlock x:Name="ClockTextBlock" FontWeight="SemiBold" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,10">
+                                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0" Background="{StaticResource KpiIncomeBrush}"><StackPanel><TextBlock Text="کل درآمد" /><TextBlock x:Name="TotalIncomeTextBlock" FontSize="24" FontWeight="Bold" /></StackPanel></Border>
+                                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0" Background="{StaticResource KpiExpenseBrush}"><StackPanel><TextBlock Text="کل هزینه" /><TextBlock x:Name="TotalExpenseTextBlock" FontSize="24" FontWeight="Bold" /></StackPanel></Border>
+                                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0" Background="{StaticResource KpiBalanceBrush}"><StackPanel><TextBlock Text="مانده" /><TextBlock x:Name="TotalBalanceTextBlock" FontSize="24" FontWeight="Bold" /></StackPanel></Border>
+                                    <Border Style="{StaticResource CardBorderStyle}" Background="{StaticResource KpiCountBrush}"><StackPanel><TextBlock Text="تعداد تراکنش" /><TextBlock x:Name="TotalCountTextBlock" FontSize="24" FontWeight="Bold" /></StackPanel></Border>
+                                </UniformGrid>
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="1.3*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                                        <StackPanel>
+                                            <TextBlock Text="خلاصه ماه جاری" FontWeight="Bold" FontSize="18" Margin="0,0,0,10" />
+                                            <TextBlock Text="درآمد" Style="{StaticResource LabelStyle}" />
+                                            <ProgressBar x:Name="MonthlyIncomeProgressBar" Height="14" Maximum="100" Margin="0,0,0,4" />
+                                            <TextBlock x:Name="MonthlyIncomeTextBlock" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,12" />
+                                            <TextBlock Text="هزینه" Style="{StaticResource LabelStyle}" />
+                                            <ProgressBar x:Name="MonthlyExpenseProgressBar" Height="14" Maximum="100" Margin="0,0,0,4" />
+                                            <TextBlock x:Name="MonthlyExpenseTextBlock" Foreground="{StaticResource MutedTextBrush}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                                        <StackPanel>
+                                            <TextBlock Text="آخرین تراکنش‌ها" FontWeight="Bold" FontSize="18" Margin="0,0,0,10" />
+                                            <ListBox x:Name="LatestTransactionsListBox" Height="360" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+
+                            <Border x:Name="DashboardSkeletonOverlay"
+                                    Visibility="Collapsed"
+                                    Background="#CCFFFFFF"
+                                    CornerRadius="18"
+                                    IsHitTestVisible="False">
+                                <StackPanel Margin="20">
+                                    <Border Height="42" CornerRadius="10" Background="#E9EEF8" Margin="0,0,0,10" />
+                                    <UniformGrid Columns="4" Margin="0,0,0,10">
+                                        <Border Height="88" CornerRadius="16" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="88" CornerRadius="16" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="88" CornerRadius="16" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="88" CornerRadius="16" Background="#E9EEF8" />
+                                    </UniformGrid>
+                                    <Border Height="260" CornerRadius="16" Background="#E9EEF8" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                    <TabItem x:Name="TransactionsTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8C7;" Margin="0,0,6,0" />
+                                <TextBlock Text="تراکنش‌ها" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border x:Name="TransactionEntryBorder" Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="ثبت تراکنش جدید" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="نوع" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="TypeComboBox" Style="{StaticResource ModernComboStyle}">
+                                                <ComboBoxItem Content="درآمد" Tag="income" />
+                                                <ComboBoxItem Content="هزینه" Tag="expense" />
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="عنوان" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="TitleTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="4">
+                                            <TextBlock Text="دسته‌بندی" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="CategoryTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="مبلغ" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="AmountTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="تاریخ" Style="{StaticResource LabelStyle}" />
+                                            <DatePicker x:Name="TransactionDatePicker" Style="{StaticResource ModernDatePickerStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="4">
+                                            <TextBlock Text="حساب" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="TransactionAccountComboBox" DisplayMemberPath="DisplayName" Style="{StaticResource ModernComboStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4">
+                                            <TextBlock Text="توضیح" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="NoteTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <Button x:Name="AddTransactionButton"
+                                                Grid.Row="2"
+                                                Grid.Column="4"
+                                                Content="ذخیره تراکنش"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="AddTransaction_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="لیست تراکنش‌ها" FontSize="20" FontWeight="Bold" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button x:Name="ExportExcelButton" Content="خروجی اکسل" Width="120" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Click="ExportExcel_Click" />
+                                            <ComboBox x:Name="FilterTypeComboBox" Width="130" Style="{StaticResource ModernComboStyle}" Margin="0,0,8,0" SelectionChanged="Filters_Changed">
+                                                <ComboBoxItem Content="همه" Tag="all" />
+                                                <ComboBoxItem Content="درآمد" Tag="income" />
+                                                <ComboBoxItem Content="هزینه" Tag="expense" />
+                                            </ComboBox>
+                                            <TextBox x:Name="SearchTextBox" Width="260" Style="{StaticResource ModernTextBoxStyle}" TextChanged="Filters_Changed" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <DataGrid x:Name="TransactionsDataGrid"
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              RowHeaderWidth="0"
+                                              MinHeight="360">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="عنوان" Binding="{Binding Title}" Width="1.2*" />
+                                            <DataGridTextColumn Header="نوع" Binding="{Binding TypeLabel}" Width="0.7*" />
+                                            <DataGridTextColumn Header="دسته" Binding="{Binding Category}" Width="0.8*" />
+                                            <DataGridTextColumn Header="حساب" Binding="{Binding AccountName}" Width="0.9*" />
+                                            <DataGridTextColumn Header="تاریخ" Binding="{Binding DateDisplay}" Width="0.8*" />
+                                            <DataGridTextColumn Header="مبلغ" Binding="{Binding AmountDisplay}" Width="0.9*" />
+                                            <DataGridTextColumn Header="توضیح" Binding="{Binding Note}" Width="1.2*" />
+                                            <DataGridTemplateColumn x:Name="DeleteTransactionColumn" Header="عملیات" Width="0.7*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="حذف"
+                                                                Click="DeleteTransaction_Click"
+                                                                Tag="{Binding Id}"
+                                                                Style="{StaticResource DangerButtonStyle}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem x:Name="BillingTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8EF;" Margin="0,0,6,0" />
+                                <TextBlock Text="شهریه و اقساط" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="صدور صورتحساب شهریه" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+                                    <UniformGrid Columns="3" Margin="0,0,0,10">
+                                        <Border CornerRadius="10" Background="{StaticResource CardAltBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                                            <TextBlock Text="1) انتخاب دانشجو/دوره" Style="{StaticResource LabelStyle}" Margin="0" />
+                                        </Border>
+                                        <Border CornerRadius="10" Background="{StaticResource CardAltBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                                            <TextBlock Text="2) تنظیم اقساط و تخفیف" Style="{StaticResource LabelStyle}" Margin="0" />
+                                        </Border>
+                                        <Border CornerRadius="10" Background="{StaticResource CardAltBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="10">
+                                            <TextBlock Text="3) ثبت و ایجاد سند اتومات" Style="{StaticResource LabelStyle}" Margin="0" />
+                                        </Border>
+                                    </UniformGrid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="دانشجو" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="InvoiceStudentComboBox" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="DisplayName" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="دوره" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="InvoiceCourseComboBox" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="DisplayName" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="4">
+                                            <TextBlock Text="تعداد اقساط" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="InvoiceInstallmentCountTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="نوع تخفیف" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="InvoiceDiscountTypeComboBox" Style="{StaticResource ModernComboStyle}">
+                                                <ComboBoxItem Content="بدون تخفیف" Tag="none" />
+                                                <ComboBoxItem Content="درصدی" Tag="percent" />
+                                                <ComboBoxItem Content="مقطوع" Tag="fixed" />
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="مقدار تخفیف" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="InvoiceDiscountValueTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="4">
+                                            <TextBlock Text="اولین سررسید" Style="{StaticResource LabelStyle}" />
+                                            <DatePicker x:Name="InvoiceFirstDueDatePicker" Style="{StaticResource ModernDatePickerStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4">
+                                            <TextBlock Text="توضیح" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="InvoiceNoteTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <Button x:Name="CreateInvoiceButton"
+                                                Grid.Row="2"
+                                                Grid.Column="4"
+                                                Content="ایجاد صورتحساب و سند اتومات"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="CreateInvoice_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1.35*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="ثبت پرداخت اقساط" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+
+                                        <TextBlock Text="صورتحساب" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="PaymentInvoiceComboBox" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="InvoiceNumber" SelectionChanged="PaymentInvoiceComboBox_SelectionChanged" />
+
+                                        <TextBlock Text="قسط" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="PaymentInstallmentComboBox" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="DisplayTitle" />
+
+                                        <TextBlock Text="حساب دریافت" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="PaymentAccountComboBox" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="DisplayName" />
+
+                                        <TextBlock Text="روش پرداخت" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="PaymentMethodComboBox" Style="{StaticResource ModernComboStyle}">
+                                            <ComboBoxItem Content="نقدی" Tag="cash" />
+                                            <ComboBoxItem Content="کارت" Tag="card" />
+                                            <ComboBoxItem Content="آنلاین" Tag="online" />
+                                        </ComboBox>
+
+                                        <TextBlock Text="مبلغ پرداخت" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="PaymentAmountTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                        <TextBlock Text="تاریخ پرداخت" Style="{StaticResource LabelStyle}" />
+                                        <DatePicker x:Name="PaymentDatePicker" Style="{StaticResource ModernDatePickerStyle}" />
+
+                                        <TextBlock Text="توضیح" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="PaymentNoteTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                        <Button x:Name="RegisterTuitionPaymentButton"
+                                                Content="ثبت پرداخت و سند اتومات"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="RegisterTuitionPayment_Click" />
+
+                                        <Separator Margin="0,8,0,8" />
+                                        <TextBlock Text="تعریف دانشجو" FontWeight="Bold" />
+                                        <TextBlock Text="نام دانشجو" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="StudentFullNameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="کد دانشجویی" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="StudentCodeTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="موبایل" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="StudentPhoneTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <Button x:Name="AddStudentButton"
+                                                Content="افزودن دانشجو"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="AddStudent_Click" />
+
+                                        <Separator Margin="0,8,0,8" />
+                                        <TextBlock Text="تعریف دوره و شهریه" FontWeight="Bold" />
+                                        <TextBlock Text="عنوان دوره" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="CourseTitleTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="گروه/کلاس" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="CourseGroupTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="مدرس" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="CourseInstructorTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="تعداد جلسات" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="CourseSessionsTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <TextBlock Text="شهریه کل" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="CourseTuitionTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        <Button x:Name="AddCourseButton"
+                                                Content="افزودن دوره"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="AddCourse_Click" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Text="صورتحساب‌ها و وضعیت اقساط" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+
+                                        <DataGrid Grid.Row="1"
+                                                  x:Name="InvoicesDataGrid"
+                                                  Style="{StaticResource ModernDataGridStyle}"
+                                                  AutoGenerateColumns="False"
+                                                  IsReadOnly="True"
+                                                  CanUserAddRows="False"
+                                                  RowHeaderWidth="0"
+                                                  MinHeight="260">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="شماره" Binding="{Binding InvoiceNumber}" Width="0.9*" />
+                                                <DataGridTextColumn Header="دانشجو" Binding="{Binding StudentName}" Width="1.1*" />
+                                                <DataGridTextColumn Header="دوره" Binding="{Binding CourseTitle}" Width="1.1*" />
+                                                <DataGridTextColumn Header="خالص" Binding="{Binding NetAmountDisplay}" Width="0.9*" />
+                                                <DataGridTextColumn Header="مانده" Binding="{Binding OutstandingAmountDisplay}" Width="0.9*" />
+                                                <DataGridTextColumn Header="وضعیت" Binding="{Binding Status}" Width="0.8*" />
+                                                <DataGridTextColumn Header="تاریخ" Binding="{Binding IssueDateDisplay}" Width="0.8*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+
+                                        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                                <Button x:Name="PrevInvoicePageButton" Content="صفحه قبل" Width="100" Style="{StaticResource PrimaryButtonStyle}" Click="PrevInvoicePage_Click" />
+                                                <Button x:Name="NextInvoicePageButton" Content="صفحه بعد" Width="100" Style="{StaticResource PrimaryButtonStyle}" Click="NextInvoicePage_Click" Margin="8,0,0,0" />
+                                            </StackPanel>
+                                            <TextBlock x:Name="InvoicePageInfoTextBlock" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}" />
+                                        </DockPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem x:Name="AccountingTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEAFD;" Margin="0,0,6,0" />
+                                <TextBlock Text="حسابداری" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="شرح سند دستی" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="ManualJournalDescriptionTextBox" Width="260" Style="{StaticResource ModernTextBoxStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="حساب بدهکار" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="ManualJournalDebitAccountComboBox" Width="220" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="Title" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="4" Margin="8,0,0,0">
+                                        <TextBlock Text="حساب بستانکار" Style="{StaticResource LabelStyle}" />
+                                        <ComboBox x:Name="ManualJournalCreditAccountComboBox" Width="220" Style="{StaticResource ModernComboStyle}" DisplayMemberPath="Title" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="0" Margin="0,72,0,0">
+                                        <TextBlock Text="مبلغ" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="ManualJournalAmountTextBox" Width="180" Style="{StaticResource ModernTextBoxStyle}" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="4"
+                                            VerticalAlignment="Bottom"
+                                            Content="ثبت سند دستی"
+                                            Width="140"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Click="CreateManualJournal_Click" />
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.95*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1.35*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="چارت حساب‌ها (کل/معین/تفصیلی)" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+                                        <DataGrid x:Name="ChartAccountsDataGrid"
+                                                  Style="{StaticResource ModernDataGridStyle}"
+                                                  AutoGenerateColumns="False"
+                                                  IsReadOnly="True"
+                                                  CanUserAddRows="False"
+                                                  RowHeaderWidth="0"
+                                                  MinHeight="360">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="کد" Binding="{Binding Code}" Width="0.7*" />
+                                                <DataGridTextColumn Header="عنوان" Binding="{Binding Title}" Width="1.4*" />
+                                                <DataGridTextColumn Header="سطح" Binding="{Binding Level}" Width="0.7*" />
+                                                <DataGridTextColumn Header="والد" Binding="{Binding ParentCode}" Width="0.7*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="دفتر روزنامه (سندهای اتومات و دستی)" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+                                        <DataGrid x:Name="JournalEntriesDataGrid"
+                                                  Style="{StaticResource ModernDataGridStyle}"
+                                                  AutoGenerateColumns="False"
+                                                  IsReadOnly="True"
+                                                  CanUserAddRows="False"
+                                                  RowHeaderWidth="0"
+                                                  MinHeight="360">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="شماره سند" Binding="{Binding EntryNumber}" Width="0.9*" />
+                                                <DataGridTextColumn Header="تاریخ" Binding="{Binding DateDisplay}" Width="0.8*" />
+                                                <DataGridTextColumn Header="مرجع" Binding="{Binding ReferenceType}" Width="0.8*" />
+                                                <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="1.6*" />
+                                                <DataGridTextColumn Header="جمع بدهکار" Binding="{Binding TotalDebitDisplay}" Width="0.9*" />
+                                                <DataGridTextColumn Header="جمع بستانکار" Binding="{Binding TotalCreditDisplay}" Width="0.9*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem x:Name="ReportsTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D2;" Margin="0,0,6,0" />
+                                <TextBlock Text="گزارش‌ها" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Grid>
+                            <Grid x:Name="ReportsRootGrid">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                                <DockPanel>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                        <StackPanel Margin="0,0,8,0">
+                                            <TextBlock Text="از تاریخ" Style="{StaticResource LabelStyle}" />
+                                            <DatePicker x:Name="ReportFromDatePicker" Width="150" Style="{StaticResource ModernDatePickerStyle}" />
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,8,0">
+                                            <TextBlock Text="تا تاریخ" Style="{StaticResource LabelStyle}" />
+                                            <DatePicker x:Name="ReportToDatePicker" Width="150" Style="{StaticResource ModernDatePickerStyle}" />
+                                        </StackPanel>
+                                        <Button x:Name="RefreshReportButton" Width="110" Content="بروزرسانی" Style="{StaticResource PrimaryButtonStyle}" Click="RefreshReports_Click" />
+                                        <Button x:Name="ExportReportExcelButton" Width="130" Content="خروجی گزارش اکسل" Style="{StaticResource PrimaryButtonStyle}" Click="ExportReportExcel_Click" Margin="8,0,0,0" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                        <Button x:Name="BackupDataButton" Width="110" Content="پشتیبان‌گیری" Style="{StaticResource PrimaryButtonStyle}" Click="BackupData_Click" />
+                                        <Button x:Name="RestoreDataButton" Width="110" Content="بازیابی" Style="{StaticResource PrimaryButtonStyle}" Click="RestoreData_Click" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,10">
+                                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0"><StackPanel><TextBlock Text="درآمد بازه" /><TextBlock x:Name="ReportRevenueTextBlock" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+                                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0"><StackPanel><TextBlock Text="هزینه بازه" /><TextBlock x:Name="ReportExpenseTextBlock" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+                                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0"><StackPanel><TextBlock Text="سود/زیان" /><TextBlock x:Name="ReportProfitTextBlock" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+                                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0"><StackPanel><TextBlock Text="مانده شهریه" /><TextBlock x:Name="ReportReceivableTextBlock" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+                                <Border Style="{StaticResource CardBorderStyle}"><StackPanel><TextBlock Text="معوقه" /><TextBlock x:Name="ReportOverdueTextBlock" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+                            </UniformGrid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0.9*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1.4*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="شاخص‌های نموداری" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+                                        <TextBlock Text="درآمد" Style="{StaticResource LabelStyle}" />
+                                        <ProgressBar x:Name="ReportRevenueBar" Height="16" Maximum="100" Margin="0,0,0,10" />
+                                        <TextBlock Text="هزینه" Style="{StaticResource LabelStyle}" />
+                                        <ProgressBar x:Name="ReportExpenseBar" Height="16" Maximum="100" Margin="0,0,0,10" />
+                                        <TextBlock Text="معوقات" Style="{StaticResource LabelStyle}" />
+                                        <ProgressBar x:Name="ReportReceivableBar" Height="16" Maximum="100" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="Audit Log" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" />
+                                        <DataGrid x:Name="AuditLogsDataGrid"
+                                                  Style="{StaticResource ModernDataGridStyle}"
+                                                  AutoGenerateColumns="False"
+                                                  IsReadOnly="True"
+                                                  CanUserAddRows="False"
+                                                  RowHeaderWidth="0"
+                                                  MinHeight="320">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="زمان" Binding="{Binding TimestampDisplay}" Width="0.9*" />
+                                                <DataGridTextColumn Header="کاربر" Binding="{Binding Username}" Width="0.8*" />
+                                                <DataGridTextColumn Header="عملیات" Binding="{Binding Action}" Width="0.9*" />
+                                                <DataGridTextColumn Header="موجودیت" Binding="{Binding Entity}" Width="0.9*" />
+                                                <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="1.8*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            </Grid>
+
+                            <Border x:Name="ReportsSkeletonOverlay"
+                                    Visibility="Collapsed"
+                                    Background="#CCFFFFFF"
+                                    CornerRadius="18"
+                                    IsHitTestVisible="False">
+                                <StackPanel Margin="20">
+                                    <Border Height="40" CornerRadius="10" Background="#E9EEF8" Margin="0,0,0,10" />
+                                    <UniformGrid Columns="5" Margin="0,0,0,10">
+                                        <Border Height="80" CornerRadius="14" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="80" CornerRadius="14" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="80" CornerRadius="14" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="80" CornerRadius="14" Background="#E9EEF8" Margin="0,0,8,0" />
+                                        <Border Height="80" CornerRadius="14" Background="#E9EEF8" />
+                                    </UniformGrid>
+                                    <Border Height="240" CornerRadius="16" Background="#E9EEF8" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem x:Name="PayrollTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8C8;" Margin="0,0,6,0" />
+                                <TextBlock Text="حقوق" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Border x:Name="SalaryPaymentBorder" Style="{StaticResource CardBorderStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0">
+                                    <TextBlock Text="واریز حقوق کارمندان" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="کارمند" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="SalaryEmployeeComboBox"
+                                                      DisplayMemberPath="DisplayName"
+                                                      Style="{StaticResource ModernComboStyle}"
+                                                      SelectionChanged="SalaryEmployeeComboBox_SelectionChanged" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="حساب پرداخت" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="SalaryAccountComboBox" DisplayMemberPath="DisplayName" Style="{StaticResource ModernComboStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="4">
+                                            <TextBlock Text="مبلغ" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="SalaryAmountTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="تاریخ پرداخت" Style="{StaticResource LabelStyle}" />
+                                            <DatePicker x:Name="SalaryDatePicker" Style="{StaticResource ModernDatePickerStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3">
+                                            <TextBlock Text="توضیح" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="SalaryNoteTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <Button x:Name="PaySalaryButton"
+                                                Grid.Row="2"
+                                                Grid.ColumnSpan="5"
+                                                Content="واریز حقوق و ثبت هزینه"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="PaySalary_Click" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <DataGrid Grid.Row="1"
+                                          x:Name="SalaryPaymentsDataGrid"
+                                          Style="{StaticResource ModernDataGridStyle}"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          CanUserAddRows="False"
+                                          RowHeaderWidth="0"
+                                          MinHeight="340"
+                                          Margin="0,12,0,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="کارمند" Binding="{Binding EmployeeName}" Width="1.1*" />
+                                        <DataGridTextColumn Header="حساب" Binding="{Binding AccountName}" Width="1*" />
+                                        <DataGridTextColumn Header="مبلغ" Binding="{Binding AmountDisplay}" Width="0.9*" />
+                                        <DataGridTextColumn Header="تاریخ" Binding="{Binding DateDisplay}" Width="0.9*" />
+                                        <DataGridTextColumn Header="توضیح" Binding="{Binding Note}" Width="1.5*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+                    <TabItem x:Name="MasterDataTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" Margin="0,0,6,0" />
+                                <TextBlock Text="کارمندان و حساب‌ها" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Border x:Name="HrFinanceManagementBorder" Style="{StaticResource CardBorderStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.25*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="ایجاد و مدیریت کارمندان" FontWeight="Bold" FontSize="20" Margin="0,0,0,10" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="نام کامل" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="EmployeeFullNameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="کد کارمندی" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="EmployeeCodeTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="عنوان شغلی" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="EmployeeJobTitleTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="حقوق پایه" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="EmployeeBaseSalaryTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
+                                            <TextBlock Text="شرح نقش" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="EmployeeRoleDescriptionTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <Button x:Name="AddEmployeeButton"
+                                                Grid.Row="3"
+                                                Grid.ColumnSpan="3"
+                                                Content="افزودن کارمند"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="AddEmployee_Click" />
+                                    </Grid>
+
+                                    <DataGrid x:Name="EmployeesDataGrid"
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              RowHeaderWidth="0"
+                                              MinHeight="290"
+                                              Margin="0,10,0,0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="نام" Binding="{Binding FullName}" Width="1*" />
+                                            <DataGridTextColumn Header="کد" Binding="{Binding EmployeeCode}" Width="0.8*" />
+                                            <DataGridTextColumn Header="سمت" Binding="{Binding JobTitle}" Width="1*" />
+                                            <DataGridTextColumn Header="شرح نقش" Binding="{Binding RoleDescription}" Width="1.5*" />
+                                            <DataGridTextColumn Header="حقوق پایه" Binding="{Binding BaseSalaryDisplay}" Width="1*" />
+                                            <DataGridTemplateColumn Header="عملیات" Width="0.8*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="حذف" Click="DeleteEmployee_Click" Tag="{Binding Id}" Style="{StaticResource DangerButtonStyle}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="مدیریت حساب‌ها" FontWeight="Bold" FontSize="20" Margin="0,0,0,10" />
+                                    <TextBlock Text="نام حساب" Style="{StaticResource LabelStyle}" />
+                                    <TextBox x:Name="AccountNameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                    <TextBlock Text="شماره حساب" Style="{StaticResource LabelStyle}" />
+                                    <TextBox x:Name="AccountNumberTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                    <TextBlock Text="شرح حساب" Style="{StaticResource LabelStyle}" />
+                                    <TextBox x:Name="AccountDescriptionTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                    <Button x:Name="AddAccountButton"
+                                            Content="افزودن حساب"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Click="AddAccount_Click" />
+
+                                    <DataGrid x:Name="AccountsDataGrid"
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              RowHeaderWidth="0"
+                                              MinHeight="360"
+                                              Margin="0,8,0,0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="نام حساب" Binding="{Binding Name}" Width="1.2*" />
+                                            <DataGridTextColumn Header="شماره" Binding="{Binding AccountNumber}" Width="1*" />
+                                            <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="1.4*" />
+                                            <DataGridTemplateColumn Header="عملیات" Width="0.8*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="حذف" Click="DeleteAccount_Click" Tag="{Binding Id}" Style="{StaticResource DangerButtonStyle}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+
+                    <TabItem x:Name="AccessTab">
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" Margin="0,0,6,0" />
+                                <TextBlock Text="دسترسی" />
+                            </StackPanel>
+                        </TabItem.Header>
+                        <Border x:Name="AccessManagementBorder" Style="{StaticResource CardBorderStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="مدیریت کاربران" FontWeight="Bold" FontSize="20" Margin="0,0,0,10" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="نام کامل" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="NewUserFullNameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="نام کاربری" Style="{StaticResource LabelStyle}" />
+                                            <TextBox x:Name="NewUsernameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="رمز عبور" Style="{StaticResource LabelStyle}" />
+                                            <PasswordBox x:Name="NewUserPasswordBox" Style="{StaticResource ModernPasswordStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="نقش" Style="{StaticResource LabelStyle}" />
+                                            <ComboBox x:Name="NewUserRoleComboBox" Style="{StaticResource ModernComboStyle}" />
+                                        </StackPanel>
+
+                                        <Button x:Name="AddUserButton"
+                                                Grid.Row="2"
+                                                Grid.ColumnSpan="3"
+                                                Content="افزودن کاربر"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="AddUser_Click" />
+                                    </Grid>
+
+                                    <Grid Margin="0,2,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox x:Name="ExistingUserComboBox" Grid.Column="0" Style="{StaticResource ModernComboStyle}" />
+                                        <ComboBox x:Name="AssignRoleComboBox" Grid.Column="2" Style="{StaticResource ModernComboStyle}" />
+                                        <Button x:Name="AssignRoleButton" Grid.Column="3" Width="120" Content="تغییر نقش" Style="{StaticResource PrimaryButtonStyle}" Click="AssignRole_Click" />
+                                    </Grid>
+
+                                    <DataGrid x:Name="UsersDataGrid"
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              RowHeaderWidth="0"
+                                              MinHeight="300">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="نام" Binding="{Binding FullName}" Width="1.1*" />
+                                            <DataGridTextColumn Header="نام کاربری" Binding="{Binding Username}" Width="1*" />
+                                            <DataGridTextColumn Header="نقش" Binding="{Binding RoleName}" Width="1*" />
+                                            <DataGridTemplateColumn Header="عملیات" Width="0.8*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="حذف" Click="DeleteUser_Click" Tag="{Binding Username}" Style="{StaticResource DangerButtonStyle}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="مدیریت نقش‌ها" FontWeight="Bold" FontSize="20" Margin="0,0,0,10" />
+                                    <TextBlock Text="نام نقش" Style="{StaticResource LabelStyle}" />
+                                    <TextBox x:Name="NewRoleNameTextBox" Style="{StaticResource ModernTextBoxStyle}" />
+
+                                    <WrapPanel Margin="0,2,0,8">
+                                        <CheckBox x:Name="PermissionAddTransactionCheckBox" Content="ثبت تراکنش" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionDeleteTransactionCheckBox" Content="حذف تراکنش" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionManageUsersCheckBox" Content="مدیریت کاربران" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionManageRolesCheckBox" Content="مدیریت نقش‌ها" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionManageEducationDataCheckBox" Content="مدیریت دانشجو/دوره" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionManageBillingCheckBox" Content="صدور شهریه" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionRegisterTuitionPaymentCheckBox" Content="ثبت پرداخت شهریه" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionViewAccountingCheckBox" Content="نمایش حسابداری" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionViewReportsCheckBox" Content="نمایش گزارش‌ها" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionBackupRestoreCheckBox" Content="پشتیبان/بازیابی" Margin="0,0,12,8" />
+                                        <CheckBox x:Name="PermissionExportExcelCheckBox" Content="خروجی اکسل" Margin="0,0,12,8" />
+                                    </WrapPanel>
+
+                                    <Button x:Name="AddRoleButton"
+                                            Content="افزودن نقش"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Click="AddRole_Click" />
+
+                                    <DataGrid x:Name="RolesDataGrid"
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              RowHeaderWidth="0"
+                                              MinHeight="360">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="نقش" Binding="{Binding Name}" Width="0.9*" />
+                                            <DataGridTextColumn Header="دسترسی‌ها" Binding="{Binding PermissionSummary}" Width="1.8*" />
+                                            <DataGridTemplateColumn Header="عملیات" Width="0.8*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="حذف" Click="DeleteRole_Click" Tag="{Binding Name}" Style="{StaticResource DangerButtonStyle}" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </Grid>
+
+        <Border x:Name="ToastBorder"
+                Visibility="Collapsed"
+                CornerRadius="12"
+                Background="#1D8A5C"
+                BorderBrush="#126645"
+                BorderThickness="1"
+                Padding="12"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="20"
+                Effect="{StaticResource CardShadow}">
+            <TextBlock x:Name="ToastTextBlock" Foreground="White" FontWeight="SemiBold" />
+        </Border>
+    </Grid>
+</Window>
